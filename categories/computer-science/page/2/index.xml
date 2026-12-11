@@ -2,9 +2,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Computer-Science on (map solve problems)</title>
+    <title>Computer Science on (map solve problems)</title>
     <link>https://yantonov.com/categories/computer-science/</link>
-    <description>Recent content in Computer-Science on (map solve problems)</description>
+    <description>Recent content in Computer Science on (map solve problems)</description>
 
     <generator>Hugo -- gohugo.io</generator>
 
@@ -22,6 +22,18 @@
     <atom:link href="https://yantonov.com/categories/computer-science/index.xml" rel="self" type="application/rss+xml" />
     
 
+    
+    <item>
+      <title>Link imbalance</title>
+      <link>https://yantonov.com/post/2022-05-11-link-imbalance/</link>
+      <guid>https://yantonov.com/post/2022-05-11-link-imbalance/</guid>
+      <pubDate>Wed, 11 May 2022 17:18:48 +0200</pubDate>
+      <description>&lt;p&gt;Interesting reading about link imbalance:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;a href=&#34;https://dl.acm.org/doi/pdf/10.1145/3458336.3465286&#34;&gt;Metastable Failures in Distributed Systems&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://engineering.fb.com/2014/11/14/production-engineering/solving-the-mystery-of-link-imbalance-a-metastable-failure-state-at-scale/&#34;&gt;Solving the Mystery of Link Imbalance: A Metastable Failure State at Scale&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;</description>
+    </item>
     
     <item>
       <title>Move WSL to another drive</title>
@@ -262,17 +274,6 @@ Unfortunately it is impossible to do it using official api.&lt;/p&gt;
       <description>&lt;p&gt;&lt;a href=&#34;https://github.com/matryer/moq&#34;&gt;Here&lt;/a&gt; is nice &lt;a href=&#34;https://golang.org/&#34;&gt;go&lt;/a&gt; library named &amp;lsquo;moq&amp;rsquo; that helps you to easily test dependent code but without verbose mocks setup.&lt;/p&gt;
 &lt;p&gt;The idea is to generate trivial implementations and just save all the calls as a list preserving all the arguments.&lt;/p&gt;
 &lt;p&gt;Using this you can simply assert all the invariants and stop to write long mock setup.&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Umbrella</title>
-      <link>https://yantonov.com/post/2020-08-23-umbrella/</link>
-      <guid>https://yantonov.com/post/2020-08-23-umbrella/</guid>
-      <pubDate>Sun, 23 Aug 2020 22:30:16 +0500</pubDate>
-      <description>&lt;p&gt;&lt;a href=&#34;https://github.com/thi-ng/umbrella&#34;&gt;Here&lt;/a&gt; is a collection of typescript libraries for a various scenarios (functional programming, data structrures, various helpers, ui tools, canvas helpers and many others)..&lt;/p&gt;
-&lt;p&gt;It a great example of granular libraries with clean code.&lt;br&gt;
-definitely it can be used in production, and moreover this is an excellent bunch of examples to learn typescript.&lt;/p&gt;
-&lt;p&gt;P.s. Thanks &lt;a href=&#34;https://github.com/vahidk&#34;&gt;Vahid Kazemi&lt;/a&gt; for the link.&lt;/p&gt;</description>
     </item>
     
   </channel>

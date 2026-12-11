@@ -135,7 +135,7 @@
             <li class="category-list-item"><a href="https://yantonov.com/categories/misc/" class="category-list-link">misc</a><span class="category-list-count">3</span></li>
             <li class="category-list-item"><a href="https://yantonov.com/categories/ops/" class="category-list-link">ops</a><span class="category-list-count">21</span></li>
             <li class="category-list-item"><a href="https://yantonov.com/categories/podcast/" class="category-list-link">podcast</a><span class="category-list-count">1</span></li>
-            <li class="category-list-item"><a href="https://yantonov.com/categories/programming/" class="category-list-link">programming</a><span class="category-list-count">46</span></li>
+            <li class="category-list-item"><a href="https://yantonov.com/categories/programming/" class="category-list-link">programming</a><span class="category-list-count">47</span></li>
             <li class="category-list-item"><a href="https://yantonov.com/categories/statistics/" class="category-list-link">statistics</a><span class="category-list-count">1</span></li>
         </ul>
     </div>
@@ -479,6 +479,10 @@
             
             
             <li class="tag-list-item"><a href="https://yantonov.com/tags/ide/" class="tag-list-link">ide</a><span
+                    class="tag-list-count">1</span></li>
+            
+            
+            <li class="tag-list-item"><a href="https://yantonov.com/tags/industry/" class="tag-list-link">industry</a><span
                     class="tag-list-count">1</span></li>
             
             
@@ -965,6 +969,16 @@
             <li>
                 <div class="item-inner">
                     <p class="item-title">
+                        <a href="https://yantonov.com/post/2026-12-11-miller-principle/" class="title">Miller principle</a>
+                    </p>
+                    <p class="item-date">
+                        <time datetime="2026-12-11 14:24:28 &#43;0100 CET" itemprop="datePublished">2026-12-11</time>
+                    </p>
+                </div>
+            </li>
+            <li>
+                <div class="item-inner">
+                    <p class="item-title">
                         <a href="https://yantonov.com/post/2026-10-30-handling-enter-during-ime-composition/" class="title">Handling enter during ime composition</a>
                     </p>
                     <p class="item-date">
@@ -1002,16 +1016,6 @@
                     </p>
                 </div>
             </li>
-            <li>
-                <div class="item-inner">
-                    <p class="item-title">
-                        <a href="https://yantonov.com/post/2026-05-29-sum-of-digits-without-modulo/" class="title">Sum of digits without modulo</a>
-                    </p>
-                    <p class="item-date">
-                        <time datetime="2026-05-29 11:38:00 &#43;0200 CEST" itemprop="datePublished">2026-05-29</time>
-                    </p>
-                </div>
-            </li>
         </ul>
     </div>
 </div>
@@ -1027,6 +1031,70 @@
     
     
     
+    <article
+      class="article article-type-page"
+      itemscope
+      itemtype="http://schema.org/BlogPosting"
+    >
+      <div class="article-header">
+        <h1 itemprop="name">
+  <a
+    class="article-title"
+    href="/post/2017-01-05-install-matplotlib-on-mac-sierra/"
+    >Install matplotlib on mac sierra</a
+  >
+</h1>
+
+      </div>
+      <div class="article-entry text-muted" itemprop="description">
+        <p>During matplotlib installation (for python3) some error may occured:<br>
+&lsquo;The following required packages can not be built:</p>
+<ul>
+<li>freetype</li>
+<li>png&rsquo;</li>
+</ul>
+<p>Thats why some additional steps may be required:</p>
+<ol>
+<li>
+<p>install <a href="http://brew.sh">homebrew</a></p>
+</li>
+<li>
+<p>install pkg-config</p>
+</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install pkg-config
+</span></span></code></pre></div><ol start="3">
+<li>install freetype</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install freetype
+</span></span></code></pre></div><ol start="4">
+<li>install matplotlib</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pip3 install matplotlib
+</span></span></code></pre></div><p>Enjoy!</p>
+      </div>
+      <p class="article-meta">
+<span class="article-date">
+  <i class="icon icon-calendar-check"></i>&nbsp;
+<a href="https://yantonov.com/post/2017-01-05-install-matplotlib-on-mac-sierra/" class="">
+  <time datetime="2017-01-05 22:38:37 &#43;0500 &#43;0500" itemprop="datePublished">2017-01-05</time>
+</a>
+</span>
+<span class="article-category">
+  <i class="icon icon-folder"></i>&nbsp;
+  <a class="article-category-link" href="/categories/ops/"> ops </a>
+</span>  
+  <span class="article-tag">
+    <i class="icon icon-tags"></i>&nbsp;
+    <a class="article-tag-link" href="/tags/python/"> python </a>
+    <a class="article-tag-link" href="/tags/matplotlib/"> matplotlib </a>
+    <a class="article-tag-link" href="/tags/mac/"> mac </a>
+  </span>
+
+		<span class="post-wordcount hidden-xs" itemprop="wordCount">Word Count: 45 words</span>
+		<span class="post-readcount hidden-xs" itemprop="timeRequired">Read Time: 1 minutes </span>
+      </p>
+    </article>
     <article
       class="article article-type-page"
       itemscope
@@ -1511,37 +1579,6 @@ uninstall-pkg.sh</p>
   </span>
 
 		<span class="post-wordcount hidden-xs" itemprop="wordCount">Word Count: 7 words</span>
-		<span class="post-readcount hidden-xs" itemprop="timeRequired">Read Time: 1 minutes </span>
-      </p>
-    </article>
-    <article
-      class="article article-type-page"
-      itemscope
-      itemtype="http://schema.org/BlogPosting"
-    >
-      <div class="article-header">
-        <h1 itemprop="name">
-  <a
-    class="article-title"
-    href="/post/2015-04-12-functional-composition-and-transducers/"
-    >Functional composition and transducers</a
-  >
-</h1>
-
-      </div>
-      <div class="article-entry text-muted" itemprop="description">
-        <p>Another Rich Hickey&rsquo;s great <a href="http://www.youtube.com/watch?v=6mTbuzafcII" title="transducers">talk</a> about functional composition in general and transducers in particular.</p>
-      </div>
-      <p class="article-meta">
-<span class="article-date">
-  <i class="icon icon-calendar-check"></i>&nbsp;
-<a href="https://yantonov.com/post/2015-04-12-functional-composition-and-transducers/" class="">
-  <time datetime="2015-04-12 09:19:18 &#43;0500 &#43;0500" itemprop="datePublished">2015-04-12</time>
-</a>
-</span>
-
-
-		<span class="post-wordcount hidden-xs" itemprop="wordCount">Word Count: 14 words</span>
 		<span class="post-readcount hidden-xs" itemprop="timeRequired">Read Time: 1 minutes </span>
       </p>
     </article></div>

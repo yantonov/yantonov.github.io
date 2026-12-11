@@ -2,9 +2,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Computer-Science on (map solve problems)</title>
+    <title>Computer Science on (map solve problems)</title>
     <link>https://yantonov.com/categories/computer-science/</link>
-    <description>Recent content in Computer-Science on (map solve problems)</description>
+    <description>Recent content in Computer Science on (map solve problems)</description>
 
     <generator>Hugo -- gohugo.io</generator>
 
@@ -22,6 +22,15 @@
     <atom:link href="https://yantonov.com/categories/computer-science/index.xml" rel="self" type="application/rss+xml" />
     
 
+    
+    <item>
+      <title>Miller principle</title>
+      <link>https://yantonov.com/post/2026-12-11-miller-principle/</link>
+      <guid>https://yantonov.com/post/2026-12-11-miller-principle/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:24:28 +0100</pubDate>
+      <description>&lt;p&gt;No one read anything.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://puredanger.github.io/tech.puredanger.com/2007/07/11/miller-principle/&#34;&gt;source&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     
     <item>
       <title>Handling enter during ime composition</title>
@@ -300,18 +309,6 @@ repository it may not be an option to migrate to reftables.&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;an excellent example of how to use git refs in practice.&lt;/li&gt;
 &lt;li&gt;a nice way to track the experiments (ML related for example).&lt;/li&gt;
-&lt;/ol&gt;</description>
-    </item>
-    
-    <item>
-      <title>Link imbalance</title>
-      <link>https://yantonov.com/post/2022-05-11-link-imbalance/</link>
-      <guid>https://yantonov.com/post/2022-05-11-link-imbalance/</guid>
-      <pubDate>Wed, 11 May 2022 17:18:48 +0200</pubDate>
-      <description>&lt;p&gt;Interesting reading about link imbalance:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;a href=&#34;https://dl.acm.org/doi/pdf/10.1145/3458336.3465286&#34;&gt;Metastable Failures in Distributed Systems&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://engineering.fb.com/2014/11/14/production-engineering/solving-the-mystery-of-link-imbalance-a-metastable-failure-state-at-scale/&#34;&gt;Solving the Mystery of Link Imbalance: A Metastable Failure State at Scale&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;</description>
     </item>
     

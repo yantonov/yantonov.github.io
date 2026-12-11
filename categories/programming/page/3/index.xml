@@ -15,13 +15,24 @@
     
 
     
-    <lastBuildDate>Fri, 30 Oct 2026 17:06:54 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 14:24:28 +0100</lastBuildDate>
     
 
     
     <atom:link href="https://yantonov.com/categories/programming/index.xml" rel="self" type="application/rss+xml" />
     
 
+    
+    <item>
+      <title>Umbrella</title>
+      <link>https://yantonov.com/post/2020-08-23-umbrella/</link>
+      <guid>https://yantonov.com/post/2020-08-23-umbrella/</guid>
+      <pubDate>Sun, 23 Aug 2020 22:30:16 +0500</pubDate>
+      <description>&lt;p&gt;&lt;a href=&#34;https://github.com/thi-ng/umbrella&#34;&gt;Here&lt;/a&gt; is a collection of typescript libraries for a various scenarios (functional programming, data structrures, various helpers, ui tools, canvas helpers and many others)..&lt;/p&gt;
+&lt;p&gt;It a great example of granular libraries with clean code.&lt;br&gt;
+definitely it can be used in production, and moreover this is an excellent bunch of examples to learn typescript.&lt;/p&gt;
+&lt;p&gt;P.s. Thanks &lt;a href=&#34;https://github.com/vahidk&#34;&gt;Vahid Kazemi&lt;/a&gt; for the link.&lt;/p&gt;</description>
+    </item>
     
     <item>
       <title>Rust module system</title>
@@ -228,15 +239,6 @@ written by Pat Helland [&lt;a href=&#34;https://twitter.com/PatHelland&#34;&gt;t
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     AddKeysToAgent yes
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     UseKeychain yes
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;a href=&#34;https://developer.apple.com/library/archive/technotes/tn2449/_index.html&#34;&gt;Source&lt;/a&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>K-Minimum values sketch</title>
-      <link>https://yantonov.com/post/2019-06-15-k-minimum-values-sketch/</link>
-      <guid>https://yantonov.com/post/2019-06-15-k-minimum-values-sketch/</guid>
-      <pubDate>Sat, 15 Jun 2019 14:15:36 +0500</pubDate>
-      <description>&lt;p&gt;Simple probabilistic data structure used to count distinct values.&lt;br&gt;
-&lt;a href=&#34;https://research.neustar.biz/2012/07/09/sketch-of-the-day-k-minimum-values/&#34;&gt;source&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     
   </channel>
