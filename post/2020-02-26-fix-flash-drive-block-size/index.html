@@ -25,7 +25,7 @@ Moreover, partitions can not be removed using neigher gnome disk nor gparted.
 In that case you can use fdisk with privileged access:
 fdisk /dev/sdX To show partition you can use &lsquo;p&rsquo; command, to remove partition - &lsquo;q&rsquo; command.
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Fix flash drive block size - (map solve problems)</title>
     
     
@@ -1073,10 +1073,10 @@ fdisk /dev/sdX To show partition you can use &lsquo;p&rsquo; command, to remove 
       <p>Let&rsquo;s suppose you want to format flash drive but while you are trying to start formatting you see an error like this &lsquo;The driver descriptor says the physical block size is 2048 bytes, but Linux says it is 512 bytes&rsquo;.</p>
 <p>Moreover, partitions can not be removed using neigher gnome disk nor gparted.</p>
 <p>In that case you can use fdisk with privileged access:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    fdisk /dev/sdX
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>    fdisk /dev/sdX
 </span></span></code></pre></div><p>To show partition you can use &lsquo;p&rsquo; command, to remove partition - &lsquo;q&rsquo; command.</p>
 <p>Afher that flash drive can be normalized like this:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    dd <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>/dev/zero of<span style="color:#f92672">=</span>/dev/sdX bs<span style="color:#f92672">=</span><span style="color:#ae81ff">512</span> count<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>    dd <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>/dev/zero of<span style="color:#f92672">=</span>/dev/sdX bs<span style="color:#f92672">=</span><span style="color:#ae81ff">512</span> count<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
 </span></span></code></pre></div><p>Be careful with sdX notation, check it twise before run any such command.</p>
 
     </div>
@@ -1187,7 +1187,7 @@ fdisk /dev/sdX To show partition you can use &lsquo;p&rsquo; command, to remove 
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

@@ -24,7 +24,7 @@
 error: You&rsquo;re on a case-insensitive filesystem, and the remote you are trying to fetch from has references that only differ in casing. It is impossible to store such references with the &lsquo;files&rsquo; backend. You can either accept this as-is, in which case you won&rsquo;t be able to store all remote references on disk. Or you can alternatively migrate your repository to use the &lsquo;reftable&rsquo; backend with the following command:
 git refs migrate --ref-format=reftable Please keep in mind that not all implementations of Git support this new format yet. So if you use tools other than Git to access this repository it may not be an option to migrate to reftables.
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Git: duplicated refs with different case - (map solve problems)</title>
     
     
@@ -1091,13 +1091,13 @@ repository it may not be an option to migrate to reftables.</p>
 <p>Root cause:
 As it is mentioned above, some refs use different case.</p>
 <p>How to find:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git ls-remote &lt;url&gt; | awk <span style="color:#e6db74">&#39;{ print tolower($2) }&#39;</span> | sort | uniq -d
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>git ls-remote &lt;url&gt; | awk <span style="color:#e6db74">&#39;{ print tolower($2) }&#39;</span> | sort | uniq -d
 </span></span></code></pre></div><p>How to fix:</p>
 <ol>
 <li>rename conflicting ref by adding suffix, for example</li>
 <li>then delete old conflicting ref</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git push origin --delete &lt;ref-name&gt;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>git push origin --delete &lt;ref-name&gt;
 </span></span></code></pre></div>
     </div>
     <div class="article-footer">
@@ -1207,7 +1207,7 @@ As it is mentioned above, some refs use different case.</p>
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

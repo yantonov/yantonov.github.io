@@ -24,7 +24,7 @@
 To handle this situation you can use &lsquo;Condition&rsquo; attribute and &lsquo;OS&rsquo; variable, for example, like this:
 &lt;PostBuildEvent Condition=&#34; &#39;$(OS)&#39; == &#39;Windows_NT&#39; &#34;&gt; &lt;!-- windows specifics --&gt; copy $(TargetPath) $(ProjectDir)../Assemblies /Y &lt;/PostBuildEvent&gt; &lt;PostBuildEvent Condition=&#34; &#39;$(OS)&#39; == &#39;Unix&#39; &#34;&gt; &lt;!-- *nix, mac specifics --&gt; cp -f $(TargetPath) $(ProjectDir)../Assemblies &lt;/PostBuildEvent&gt; If OS macro is undefined, you can explicitly define it at project level (projectName.cproj) like this:
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Platform specific build event - (map solve problems)</title>
     
     
@@ -1073,18 +1073,18 @@ To handle this situation you can use &lsquo;Condition&rsquo; attribute and &lsqu
     <div class="article-entry marked-body js-toc-content" itemprop="articleBody">
       <p>Sometimes you need to build .net solution/project on different platforms (for example while developing <a href="http://xamarin.com/" title="xamarin">xamarin</a> based application). In that case pre/post build events may contain platform specific instructions.</p>
 <p>To handle this situation you can use &lsquo;Condition&rsquo; attribute and &lsquo;OS&rsquo; variable, for example, like this:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Windows_NT&#39; &#34;</span><span style="color:#f92672">&gt;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">&lt;!--  windows specifics --&gt;</span>
-</span></span><span style="display:flex;"><span>  copy $(TargetPath)  $(ProjectDir)../Assemblies /Y
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Unix&#39; &#34;</span><span style="color:#f92672">&gt;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">&lt;!--  *nix, mac specifics  --&gt;</span>
-</span></span><span style="display:flex;"><span>  cp -f $(TargetPath) $(ProjectDir)../Assemblies
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Windows_NT&#39; &#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#75715e">&lt;!--  windows specifics --&gt;</span>
+</span></span><span style="display:flex"><span>  copy $(TargetPath)  $(ProjectDir)../Assemblies /Y
+</span></span><span style="display:flex"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Unix&#39; &#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#75715e">&lt;!--  *nix, mac specifics  --&gt;</span>
+</span></span><span style="display:flex"><span>  cp -f $(TargetPath) $(ProjectDir)../Assemblies
+</span></span><span style="display:flex"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
 </span></span></code></pre></div><p>If OS macro is undefined, you can explicitly define it at project level (projectName.cproj) like this:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;PropertyGroup&gt;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;OS&gt;</span>Unix<span style="color:#f92672">&lt;/OS&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/PropertyGroup&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span><span style="color:#f92672">&lt;PropertyGroup&gt;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">&lt;OS&gt;</span>Unix<span style="color:#f92672">&lt;/OS&gt;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">&lt;/PropertyGroup&gt;</span>
 </span></span></code></pre></div><p>Or pass as parameter to msbuild/xbuild tool (like this /property:name=value)</p>
 
     </div>
@@ -1195,7 +1195,7 @@ To handle this situation you can use &lsquo;Condition&rsquo; attribute and &lsqu
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

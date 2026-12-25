@@ -24,7 +24,7 @@
 The author described implementation of completion for git, mercurial version control system using this library. Article is really usefull, i used code as is, its easy and provides all you need, but later i have some problem with it.
 First problem - eager evaluation. General commands for git and mercurial are calculated once. Great, there is no reason to call external process like git or hg multiple times but precalculation occured at script evaluation. You may not want to start eshell, so call hg or git is not needed.
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Programmable completion for git and mercurial - (map solve problems)</title>
     
     
@@ -1079,112 +1079,112 @@ First problem - eager evaluation. General commands for git and mercurial are cal
 <p>Second problem - if you broke PATH variable (emacs cant find git or hg executable, or you install emacs before you install git or mercurial) than you got crash while starting emacs (not fatal but annoying emacs lisp errors).</p>
 <p>Thats why i add some modifications. I preserve &lsquo;precalculation&rsquo; of general command list for git and mercurial using this trivial snippet:</p>
 <p>cache-defuns.el</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lisp" data-lang="lisp"><span style="display:flex;"><span>(defun cached (f)
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;evaluate once and cache it&#34;</span>
-</span></span><span style="display:flex;"><span>  (lexical-let ((value <span style="color:#66d9ef">nil</span>)
-</span></span><span style="display:flex;"><span>                (fn f))
-</span></span><span style="display:flex;"><span>    (lambda (<span style="color:#66d9ef">&amp;rest</span> args)
-</span></span><span style="display:flex;"><span>      (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">eq</span> value <span style="color:#66d9ef">nil</span>)
-</span></span><span style="display:flex;"><span>          (<span style="color:#66d9ef">progn</span>
-</span></span><span style="display:flex;"><span>            (<span style="color:#66d9ef">setq</span> value (<span style="color:#a6e22e">funcall</span> fn))
-</span></span><span style="display:flex;"><span>            value)
-</span></span><span style="display:flex;"><span>        value))))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(<span style="color:#a6e22e">provide</span> <span style="color:#e6db74">&#39;cache-defuns</span>)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-lisp" data-lang="lisp"><span style="display:flex"><span>(defun cached (f)
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;evaluate once and cache it&#34;</span>
+</span></span><span style="display:flex"><span>  (lexical-let ((value <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex"><span>                (fn f))
+</span></span><span style="display:flex"><span>    (lambda (<span style="color:#66d9ef">&amp;rest</span> args)
+</span></span><span style="display:flex"><span>      (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">eq</span> value <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex"><span>          (<span style="color:#66d9ef">progn</span>
+</span></span><span style="display:flex"><span>            (<span style="color:#66d9ef">setq</span> value (<span style="color:#a6e22e">funcall</span> fn))
+</span></span><span style="display:flex"><span>            value)
+</span></span><span style="display:flex"><span>        value))))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(<span style="color:#a6e22e">provide</span> <span style="color:#e6db74">&#39;cache-defuns</span>)
 </span></span></code></pre></div><p>This snippet allow you to calculate function f once, and use its result at subsequent calls.</p>
 <p>Another modifications connected with bad PATH variable. I dont throw exception or write message at emacs minibuffer but at time of completion corresponding error message will be printed at eshell instead of autocomplete results. Of course situation of broken PATH is not typical and occured very rarely so described solution works well.</p>
 <p>Here you can find final code:</p>
 <p>emacs-rc-pcomplete.el</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lisp" data-lang="lisp"><span style="display:flex;"><span><span style="color:#75715e">;;**** Git Completion</span>
-</span></span><span style="display:flex;"><span>(defun pcmpl-git-commands ()
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Return the most common git commands by parsing the git output.&#34;</span>
-</span></span><span style="display:flex;"><span>  (interactive)
-</span></span><span style="display:flex;"><span>  (with-temp-buffer
-</span></span><span style="display:flex;"><span>    (call-process-shell-command <span style="color:#e6db74">&#34;git&#34;</span> <span style="color:#66d9ef">nil</span> (current-buffer) <span style="color:#66d9ef">nil</span> <span style="color:#e6db74">&#34;help&#34;</span> <span style="color:#e6db74">&#34;--all&#34;</span>)
-</span></span><span style="display:flex;"><span>    (goto-char <span style="color:#ae81ff">0</span>)
-</span></span><span style="display:flex;"><span>    (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">eq</span> (search-forward <span style="color:#e6db74">&#34;available git commands in&#34;</span>) <span style="color:#66d9ef">nil</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;cant find git executable, check PATH varialbe&#34;</span>)
-</span></span><span style="display:flex;"><span>      (<span style="color:#66d9ef">let</span> (commands)
-</span></span><span style="display:flex;"><span>        (while (re-search-forward
-</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;^[[:blank:]]+\\([[:word:]-.]+\\)[[:blank:]]*\\([[:word:]-.]+\\)?&#34;</span>
-</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">t</span>)
-</span></span><span style="display:flex;"><span>          (push (match-string <span style="color:#ae81ff">1</span>) commands)
-</span></span><span style="display:flex;"><span>          (when (match-string <span style="color:#ae81ff">2</span>)
-</span></span><span style="display:flex;"><span>            (push (match-string <span style="color:#ae81ff">2</span>) commands)))
-</span></span><span style="display:flex;"><span>        (<span style="color:#a6e22e">sort</span> commands <span style="color:#a6e22e">#&#39;string&lt;</span>)))))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defconst cached__pcmpl-git-commands (cached <span style="color:#e6db74">&#39;pcmpl-git-commands</span>)
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Cached list of `git&#39; commands.&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defvar pcmpl-git-ref-list-cmd <span style="color:#e6db74">&#34;git for-each-ref refs/ --format=&#39;%(refname)&#39;&#34;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;The `git&#39; command to run to get a list of refs.&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defun pcmpl-git-get-refs (<span style="color:#66d9ef">type</span>)
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Return a list of `git&#39; refs filtered by TYPE.&#34;</span>
-</span></span><span style="display:flex;"><span>  (with-temp-buffer
-</span></span><span style="display:flex;"><span>    (insert (shell-command-to-string pcmpl-git-ref-list-cmd))
-</span></span><span style="display:flex;"><span>    (goto-char (point-min))
-</span></span><span style="display:flex;"><span>    (<span style="color:#66d9ef">let</span> (refs)
-</span></span><span style="display:flex;"><span>      (while (re-search-forward (concat <span style="color:#e6db74">&#34;^refs/&#34;</span> <span style="color:#66d9ef">type</span> <span style="color:#e6db74">&#34;/\\(.+\\)$&#34;</span>) <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">t</span>)
-</span></span><span style="display:flex;"><span>        (push (match-string <span style="color:#ae81ff">1</span>) refs))
-</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">nreverse</span> refs))))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defun pcmpl-git-remotes ()
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Return a list of remote repositories.&#34;</span>
-</span></span><span style="display:flex;"><span>  (split-string (shell-command-to-string <span style="color:#e6db74">&#34;git remote&#34;</span>)))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defun pcomplete/git ()
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Completion for `git&#39;.&#34;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">;; Completion for the command argument.</span>
-</span></span><span style="display:flex;"><span>  (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-git-commands))
-</span></span><span style="display:flex;"><span>  (cond
-</span></span><span style="display:flex;"><span>   ((pcomplete-match <span style="color:#e6db74">&#34;help&#34;</span> <span style="color:#ae81ff">1</span>)
-</span></span><span style="display:flex;"><span>    (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-git-commands)))
-</span></span><span style="display:flex;"><span>   ((pcomplete-match (regexp-opt <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;pull&#34;</span> <span style="color:#e6db74">&#34;push&#34;</span>)) <span style="color:#ae81ff">1</span>)
-</span></span><span style="display:flex;"><span>    (pcomplete-here (pcmpl-git-remotes)))
-</span></span><span style="display:flex;"><span>   <span style="color:#75715e">;; provide branch completion for the command `checkout&#39;.</span>
-</span></span><span style="display:flex;"><span>   ((pcomplete-match <span style="color:#e6db74">&#34;checkout&#34;</span> <span style="color:#ae81ff">1</span>)
-</span></span><span style="display:flex;"><span>    (pcomplete-here* (<span style="color:#a6e22e">append</span> (pcmpl-git-get-refs <span style="color:#e6db74">&#34;heads&#34;</span>)
-</span></span><span style="display:flex;"><span>                             (pcmpl-git-get-refs <span style="color:#e6db74">&#34;tags&#34;</span>))))
-</span></span><span style="display:flex;"><span>   (<span style="color:#66d9ef">t</span>
-</span></span><span style="display:flex;"><span>    (while (pcomplete-here (pcomplete-entries))))))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">;;**** Mercurial (hg) Completion</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defun pcmpl-hg-commands ()
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Return the most common hg commands by parsing the hg output.&#34;</span>
-</span></span><span style="display:flex;"><span>  (interactive)
-</span></span><span style="display:flex;"><span>  (with-temp-buffer
-</span></span><span style="display:flex;"><span>    (call-process-shell-command <span style="color:#e6db74">&#34;hg&#34;</span> <span style="color:#66d9ef">nil</span> (current-buffer) <span style="color:#66d9ef">nil</span> <span style="color:#e6db74">&#34;-v&#34;</span> <span style="color:#e6db74">&#34;help&#34;</span>)
-</span></span><span style="display:flex;"><span>    (goto-char <span style="color:#ae81ff">0</span>)
-</span></span><span style="display:flex;"><span>    (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">eq</span> (search-forward <span style="color:#e6db74">&#34;list of comxmands:&#34;</span> <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">t</span>) <span style="color:#66d9ef">nil</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;cant find hg executable, check PATH variable&#34;</span>)
-</span></span><span style="display:flex;"><span>      (<span style="color:#66d9ef">let</span> (commands
-</span></span><span style="display:flex;"><span>            (bound (save-excursion
-</span></span><span style="display:flex;"><span>                     (re-search-forward <span style="color:#e6db74">&#34;^[[:alpha:]]&#34;</span>)
-</span></span><span style="display:flex;"><span>                     (forward-line <span style="color:#ae81ff">0</span>)
-</span></span><span style="display:flex;"><span>                     (point))))
-</span></span><span style="display:flex;"><span>        (while (re-search-forward
-</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;^[[:blank:]]\\([[:word:]]+\\(?:, [[:word:]]+\\)*\\)&#34;</span> bound <span style="color:#66d9ef">t</span>)
-</span></span><span style="display:flex;"><span>          (<span style="color:#66d9ef">let</span> ((match (match-string <span style="color:#ae81ff">1</span>)))
-</span></span><span style="display:flex;"><span>            (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">not</span> (string-match <span style="color:#e6db74">&#34;,&#34;</span> match))
-</span></span><span style="display:flex;"><span>                (push (match-string <span style="color:#ae81ff">1</span>) commands)
-</span></span><span style="display:flex;"><span>              (dolist (c (split-string match <span style="color:#e6db74">&#34;, ?&#34;</span>))
-</span></span><span style="display:flex;"><span>                (push c commands)))))
-</span></span><span style="display:flex;"><span>        (<span style="color:#a6e22e">sort</span> commands <span style="color:#a6e22e">#&#39;string&lt;</span>)))))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defconst cached__pcmpl-hg-commands (cached <span style="color:#e6db74">&#39;pcmpl-hg-commands</span>))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(defun pcomplete/hg ()
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Completion for `hg&#39;.&#34;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">;; Completion for the command argument.</span>
-</span></span><span style="display:flex;"><span>  (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-hg-commands))
-</span></span><span style="display:flex;"><span>  (cond
-</span></span><span style="display:flex;"><span>   ((pcomplete-match <span style="color:#e6db74">&#34;help&#34;</span> <span style="color:#ae81ff">1</span>)
-</span></span><span style="display:flex;"><span>    (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-hg-commands)))
-</span></span><span style="display:flex;"><span>   (<span style="color:#66d9ef">t</span>
-</span></span><span style="display:flex;"><span>    (while (pcomplete-here (pcomplete-entries))))))
-</span></span><span style="display:flex;"><span>(<span style="color:#a6e22e">provide</span> <span style="color:#e6db74">&#39;emacs-rc-pcomplete</span>)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-lisp" data-lang="lisp"><span style="display:flex"><span><span style="color:#75715e">;;**** Git Completion</span>
+</span></span><span style="display:flex"><span>(defun pcmpl-git-commands ()
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;Return the most common git commands by parsing the git output.&#34;</span>
+</span></span><span style="display:flex"><span>  (interactive)
+</span></span><span style="display:flex"><span>  (with-temp-buffer
+</span></span><span style="display:flex"><span>    (call-process-shell-command <span style="color:#e6db74">&#34;git&#34;</span> <span style="color:#66d9ef">nil</span> (current-buffer) <span style="color:#66d9ef">nil</span> <span style="color:#e6db74">&#34;help&#34;</span> <span style="color:#e6db74">&#34;--all&#34;</span>)
+</span></span><span style="display:flex"><span>    (goto-char <span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex"><span>    (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">eq</span> (search-forward <span style="color:#e6db74">&#34;available git commands in&#34;</span>) <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex"><span>        <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;cant find git executable, check PATH varialbe&#34;</span>)
+</span></span><span style="display:flex"><span>      (<span style="color:#66d9ef">let</span> (commands)
+</span></span><span style="display:flex"><span>        (while (re-search-forward
+</span></span><span style="display:flex"><span>                <span style="color:#e6db74">&#34;^[[:blank:]]+\\([[:word:]-.]+\\)[[:blank:]]*\\([[:word:]-.]+\\)?&#34;</span>
+</span></span><span style="display:flex"><span>                <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">t</span>)
+</span></span><span style="display:flex"><span>          (push (match-string <span style="color:#ae81ff">1</span>) commands)
+</span></span><span style="display:flex"><span>          (when (match-string <span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex"><span>            (push (match-string <span style="color:#ae81ff">2</span>) commands)))
+</span></span><span style="display:flex"><span>        (<span style="color:#a6e22e">sort</span> commands <span style="color:#a6e22e">#&#39;string&lt;</span>)))))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defconst cached__pcmpl-git-commands (cached <span style="color:#e6db74">&#39;pcmpl-git-commands</span>)
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;Cached list of `git&#39; commands.&#34;</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defvar pcmpl-git-ref-list-cmd <span style="color:#e6db74">&#34;git for-each-ref refs/ --format=&#39;%(refname)&#39;&#34;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;The `git&#39; command to run to get a list of refs.&#34;</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defun pcmpl-git-get-refs (<span style="color:#66d9ef">type</span>)
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;Return a list of `git&#39; refs filtered by TYPE.&#34;</span>
+</span></span><span style="display:flex"><span>  (with-temp-buffer
+</span></span><span style="display:flex"><span>    (insert (shell-command-to-string pcmpl-git-ref-list-cmd))
+</span></span><span style="display:flex"><span>    (goto-char (point-min))
+</span></span><span style="display:flex"><span>    (<span style="color:#66d9ef">let</span> (refs)
+</span></span><span style="display:flex"><span>      (while (re-search-forward (concat <span style="color:#e6db74">&#34;^refs/&#34;</span> <span style="color:#66d9ef">type</span> <span style="color:#e6db74">&#34;/\\(.+\\)$&#34;</span>) <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">t</span>)
+</span></span><span style="display:flex"><span>        (push (match-string <span style="color:#ae81ff">1</span>) refs))
+</span></span><span style="display:flex"><span>      (<span style="color:#a6e22e">nreverse</span> refs))))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defun pcmpl-git-remotes ()
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;Return a list of remote repositories.&#34;</span>
+</span></span><span style="display:flex"><span>  (split-string (shell-command-to-string <span style="color:#e6db74">&#34;git remote&#34;</span>)))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defun pcomplete/git ()
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;Completion for `git&#39;.&#34;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#75715e">;; Completion for the command argument.</span>
+</span></span><span style="display:flex"><span>  (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-git-commands))
+</span></span><span style="display:flex"><span>  (cond
+</span></span><span style="display:flex"><span>   ((pcomplete-match <span style="color:#e6db74">&#34;help&#34;</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex"><span>    (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-git-commands)))
+</span></span><span style="display:flex"><span>   ((pcomplete-match (regexp-opt <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;pull&#34;</span> <span style="color:#e6db74">&#34;push&#34;</span>)) <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex"><span>    (pcomplete-here (pcmpl-git-remotes)))
+</span></span><span style="display:flex"><span>   <span style="color:#75715e">;; provide branch completion for the command `checkout&#39;.</span>
+</span></span><span style="display:flex"><span>   ((pcomplete-match <span style="color:#e6db74">&#34;checkout&#34;</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex"><span>    (pcomplete-here* (<span style="color:#a6e22e">append</span> (pcmpl-git-get-refs <span style="color:#e6db74">&#34;heads&#34;</span>)
+</span></span><span style="display:flex"><span>                             (pcmpl-git-get-refs <span style="color:#e6db74">&#34;tags&#34;</span>))))
+</span></span><span style="display:flex"><span>   (<span style="color:#66d9ef">t</span>
+</span></span><span style="display:flex"><span>    (while (pcomplete-here (pcomplete-entries))))))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">;;**** Mercurial (hg) Completion</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defun pcmpl-hg-commands ()
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;Return the most common hg commands by parsing the hg output.&#34;</span>
+</span></span><span style="display:flex"><span>  (interactive)
+</span></span><span style="display:flex"><span>  (with-temp-buffer
+</span></span><span style="display:flex"><span>    (call-process-shell-command <span style="color:#e6db74">&#34;hg&#34;</span> <span style="color:#66d9ef">nil</span> (current-buffer) <span style="color:#66d9ef">nil</span> <span style="color:#e6db74">&#34;-v&#34;</span> <span style="color:#e6db74">&#34;help&#34;</span>)
+</span></span><span style="display:flex"><span>    (goto-char <span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex"><span>    (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">eq</span> (search-forward <span style="color:#e6db74">&#34;list of comxmands:&#34;</span> <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">t</span>) <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex"><span>        <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;cant find hg executable, check PATH variable&#34;</span>)
+</span></span><span style="display:flex"><span>      (<span style="color:#66d9ef">let</span> (commands
+</span></span><span style="display:flex"><span>            (bound (save-excursion
+</span></span><span style="display:flex"><span>                     (re-search-forward <span style="color:#e6db74">&#34;^[[:alpha:]]&#34;</span>)
+</span></span><span style="display:flex"><span>                     (forward-line <span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex"><span>                     (point))))
+</span></span><span style="display:flex"><span>        (while (re-search-forward
+</span></span><span style="display:flex"><span>                <span style="color:#e6db74">&#34;^[[:blank:]]\\([[:word:]]+\\(?:, [[:word:]]+\\)*\\)&#34;</span> bound <span style="color:#66d9ef">t</span>)
+</span></span><span style="display:flex"><span>          (<span style="color:#66d9ef">let</span> ((match (match-string <span style="color:#ae81ff">1</span>)))
+</span></span><span style="display:flex"><span>            (<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">not</span> (string-match <span style="color:#e6db74">&#34;,&#34;</span> match))
+</span></span><span style="display:flex"><span>                (push (match-string <span style="color:#ae81ff">1</span>) commands)
+</span></span><span style="display:flex"><span>              (dolist (c (split-string match <span style="color:#e6db74">&#34;, ?&#34;</span>))
+</span></span><span style="display:flex"><span>                (push c commands)))))
+</span></span><span style="display:flex"><span>        (<span style="color:#a6e22e">sort</span> commands <span style="color:#a6e22e">#&#39;string&lt;</span>)))))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defconst cached__pcmpl-hg-commands (cached <span style="color:#e6db74">&#39;pcmpl-hg-commands</span>))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>(defun pcomplete/hg ()
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#34;Completion for `hg&#39;.&#34;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#75715e">;; Completion for the command argument.</span>
+</span></span><span style="display:flex"><span>  (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-hg-commands))
+</span></span><span style="display:flex"><span>  (cond
+</span></span><span style="display:flex"><span>   ((pcomplete-match <span style="color:#e6db74">&#34;help&#34;</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex"><span>    (pcomplete-here* (<span style="color:#a6e22e">funcall</span> cached__pcmpl-hg-commands)))
+</span></span><span style="display:flex"><span>   (<span style="color:#66d9ef">t</span>
+</span></span><span style="display:flex"><span>    (while (pcomplete-here (pcomplete-entries))))))
+</span></span><span style="display:flex"><span>(<span style="color:#a6e22e">provide</span> <span style="color:#e6db74">&#39;emacs-rc-pcomplete</span>)
 </span></span></code></pre></div><p>Thanks <a href="http://tsdh.wordpress.com/">tsdh</a> and <a href="http://www.masteringemacs.org/">masteringemacs</a> for excellent posts and great explanation of emacs tricks. Recommend you to read this awesome blogs.</p>
 
     </div>
@@ -1295,7 +1295,7 @@ First problem - eager evaluation. General commands for git and mercurial are cal
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

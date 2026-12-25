@@ -25,7 +25,7 @@ Docker has a couple of flags to control application inside the container.
 &ndash;memory flag defines non swap memory limit &ndash;memory-swap flag defines total memory limit (swap &#43; non swap memory) Details can be found here Moreover, there is a cgroups limit at the os level. To check it
 cat /sys/fs/cgroup/memory/memory.limit_in_bytes When you try to check is, in some situations you can see some huge magic number
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Docker memory limit - (map solve problems)</title>
     
     
@@ -1080,10 +1080,10 @@ Details can be found <a href="https://docs.docker.com/config/containers/resource
 </ol>
 <p>Moreover, there is a cgroups limit at the os level.
 To check it</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    cat /sys/fs/cgroup/memory/memory.limit_in_bytes
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>    cat /sys/fs/cgroup/memory/memory.limit_in_bytes
 </span></span></code></pre></div><p>When you try to check is, in some situations you can see some huge magic number</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /sys/fs/cgroup/memory/memory.limit_in_bytes
-</span></span><span style="display:flex;"><span><span style="color:#ae81ff">9223372036854771712</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>cat /sys/fs/cgroup/memory/memory.limit_in_bytes
+</span></span><span style="display:flex"><span><span style="color:#ae81ff">9223372036854771712</span>
 </span></span></code></pre></div><p>This is a maximum 64-bit signed integer rounded to the nearest page
 <a href="https://unix.stackexchange.com/a/420911">Source</a></p>
 
@@ -1195,7 +1195,7 @@ To check it</p>
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

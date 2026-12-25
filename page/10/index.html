@@ -20,7 +20,7 @@
     
     
     
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>(map solve problems)</title>
     
     <link rel="alternate" type="application/rss+xml" href="https://yantonov.com/index.xml" title="(map solve problems)" />
@@ -1130,14 +1130,14 @@ I highly recommend to read it.</p>
       </div>
       <div class="article-entry text-muted" itemprop="description">
         <p>Imagine you have commited file which name contain non latin letters.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git init test-repo
-</span></span><span style="display:flex;"><span>cd test-repo
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;test&#34;</span> &gt; тест.тэхэтэ
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;initial commit&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>git init test-repo
+</span></span><span style="display:flex"><span>cd test-repo
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;test&#34;</span> &gt; тест.тэхэтэ
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;initial commit&#34;</span>
 </span></span></code></pre></div><p>Ok, lets list files changed at revision</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git log -p
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>git log -p
 </span></span></code></pre></div><p>Here you can see escaped file name, and obvious its hard to read.</p>
 <pre tabindex="0"><code>diff --git &#34;a/\321\202\320\265\321\201\321\202.\321\202\321\215\321\205\321\215\
 new file mode 100644
@@ -1193,9 +1193,9 @@ The documentations (man git-config 1) says:</p>
       <div class="article-entry text-muted" itemprop="description">
         <p>Sometimes (more precisely - rarely) you need to export files changed at given revision as directory tree instead of patch file.</p>
 <p>Mercurial vcs has archive command which let you to export selected files at given revision:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hg archive --type files --rev $REVISION -I list_of_files
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>hg archive --type files --rev $REVISION -I list_of_files
 </span></span></code></pre></div><p>To list files changed at revision:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hg log -r $REVISION --template <span style="color:#e6db74">&#39;{files}\n&#39;</span> | sed <span style="color:#e6db74">&#39;s/\n / -I /g&#39;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>hg log -r $REVISION --template <span style="color:#e6db74">&#39;{files}\n&#39;</span> | sed <span style="color:#e6db74">&#39;s/\n / -I /g&#39;</span>
 </span></span></code></pre></div><p>Here end of line character is used to handle the case of using space character in filename.</p>
       </div>
       <p class="article-meta">
@@ -1241,29 +1241,29 @@ The documentations (man git-config 1) says:</p>
       <div class="article-entry text-muted" itemprop="description">
         <p><a href="http://en.wikipedia.org/wiki/Church_encoding">Church numerals</a> is a great example of introducing abstraction in terms of composition of functions. This concept demonstrates that &ldquo;data&rdquo; (naturals numbers in particular) and operations on data can be defined in the same way - using higher-order functions.</p>
 <p>Summary:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">=</span> (a <span style="color:#f92672">-&gt;</span> a) <span style="color:#f92672">-&gt;</span> a <span style="color:#f92672">-&gt;</span> a
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">zero</span>, cone, ctwo <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">zero</span> s z <span style="color:#f92672">=</span> z
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">one</span> s z <span style="color:#f92672">=</span> s z
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">two</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">three</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s <span style="color:#f92672">.</span> s
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">nth</span> n s z <span style="color:#f92672">=</span> iterate s z <span style="color:#f92672">!!</span> n
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">add</span>,mul,pow  <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">add</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x s (y s z)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">-- a little bit easy to understand</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">mul1</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x (y s) z
-</span></span><span style="display:flex;"><span><span style="color:#75715e">-- the same as</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">mul</span> x y <span style="color:#f92672">=</span> x <span style="color:#f92672">.</span> y
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pow</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> y (x s) (x s z)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">-- pretty print</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">c2i</span> x <span style="color:#f92672">=</span> x (<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>) <span style="color:#ae81ff">0</span> <span style="color:#75715e">-- Church to int</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">c2s</span> x <span style="color:#f92672">=</span> x (<span style="color:#e6db74">&#39;*&#39;</span><span style="color:#66d9ef">:</span>) <span style="color:#e6db74">&#34;&#34;</span> <span style="color:#75715e">-- Church to String</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-haskell" data-lang="haskell"><span style="display:flex"><span><span style="color:#66d9ef">type</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">=</span> (a <span style="color:#f92672">-&gt;</span> a) <span style="color:#f92672">-&gt;</span> a <span style="color:#f92672">-&gt;</span> a
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">zero</span>, cone, ctwo <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">zero</span> s z <span style="color:#f92672">=</span> z
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">one</span> s z <span style="color:#f92672">=</span> s z
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">two</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">three</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s <span style="color:#f92672">.</span> s
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">nth</span> n s z <span style="color:#f92672">=</span> iterate s z <span style="color:#f92672">!!</span> n
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">add</span>,mul,pow  <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">add</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x s (y s z)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">-- a little bit easy to understand</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">mul1</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x (y s) z
+</span></span><span style="display:flex"><span><span style="color:#75715e">-- the same as</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">mul</span> x y <span style="color:#f92672">=</span> x <span style="color:#f92672">.</span> y
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">pow</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> y (x s) (x s z)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">-- pretty print</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">c2i</span> x <span style="color:#f92672">=</span> x (<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>) <span style="color:#ae81ff">0</span> <span style="color:#75715e">-- Church to int</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">c2s</span> x <span style="color:#f92672">=</span> x (<span style="color:#e6db74">&#39;*&#39;</span><span style="color:#66d9ef">:</span>) <span style="color:#e6db74">&#34;&#34;</span> <span style="color:#75715e">-- Church to String</span>
 </span></span></code></pre></div><p>Links:</p>
       </div>
       <p class="article-meta">
@@ -1394,67 +1394,67 @@ So you need to setup PATH for GUI apps correctly, and do not forget about PATH v
       <div class="article-entry text-muted" itemprop="description">
         <p>There is some usefull <a href="https://git-scm.com">git</a> command rerere (reuse recorded resolution). Sometimes especially for long lived branch you need to resolve same conflicts again and again. This command let you save the results of conflict resolution and apply it again when needed.</p>
 <p>Let see how its works:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># create test repo</span>
-</span></span><span style="display:flex;"><span>git init rerere
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># move to it</span>
-</span></span><span style="display:flex;"><span>cd rerere
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># enable rerere - reuse recorded resolution (its disabled by default)</span>
-</span></span><span style="display:flex;"><span>git config rerere.enabled true
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># add some file</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;test&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;initial&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># add some changes</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;line1&#34;</span> &gt;&gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;1&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># save first revision hash (used only to avoid hardcoded hash sums)</span>
-</span></span><span style="display:flex;"><span>initialRevision<span style="color:#f92672">=</span><span style="color:#e6db74">`</span>git log HEAD^1 --pretty<span style="color:#f92672">=</span>format:<span style="color:#e6db74">&#34;%H&#34;</span><span style="color:#e6db74">`</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># create second branch based on initial revision</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># (simulate one long lived branch)</span>
-</span></span><span style="display:flex;"><span>git checkout -b first $initialRevision
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;2&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># create third branch based again on initial revision</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># (simulate one more long lived branch)</span>
-</span></span><span style="display:flex;"><span>git checkout -b second $initialRevision
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;2 again&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># move to master</span>
-</span></span><span style="display:flex;"><span>git checkout master
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># merge with first long lived branch</span>
-</span></span><span style="display:flex;"><span>git merge first
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># resolve conflict and preserve line1</span>
-</span></span><span style="display:flex;"><span>echo -e <span style="color:#e6db74">&#34;test\nline1&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;first merge&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># now watch for output:</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &#39;Recorded resolution for &#39;readme.txt&#39;.&#39;</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># git saves conflict resolution for readme.txt file</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># now lets merge with second branch</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># the same conflict has here</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>git merge second
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># look at the output</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &#39;Resolved &#39;readme.txt&#39; using previous resolution.&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>cat readme.txt
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># you can see the results of saved resolution without conflict markers</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># means : &#34;test\nline1&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># create test repo</span>
+</span></span><span style="display:flex"><span>git init rerere
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># move to it</span>
+</span></span><span style="display:flex"><span>cd rerere
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># enable rerere - reuse recorded resolution (its disabled by default)</span>
+</span></span><span style="display:flex"><span>git config rerere.enabled true
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># add some file</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;test&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;initial&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># add some changes</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;line1&#34;</span> &gt;&gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;1&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># save first revision hash (used only to avoid hardcoded hash sums)</span>
+</span></span><span style="display:flex"><span>initialRevision<span style="color:#f92672">=</span><span style="color:#e6db74">`</span>git log HEAD^1 --pretty<span style="color:#f92672">=</span>format:<span style="color:#e6db74">&#34;%H&#34;</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># create second branch based on initial revision</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># (simulate one long lived branch)</span>
+</span></span><span style="display:flex"><span>git checkout -b first $initialRevision
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;2&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># create third branch based again on initial revision</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># (simulate one more long lived branch)</span>
+</span></span><span style="display:flex"><span>git checkout -b second $initialRevision
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;2 again&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># move to master</span>
+</span></span><span style="display:flex"><span>git checkout master
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># merge with first long lived branch</span>
+</span></span><span style="display:flex"><span>git merge first
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># resolve conflict and preserve line1</span>
+</span></span><span style="display:flex"><span>echo -e <span style="color:#e6db74">&#34;test\nline1&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;first merge&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># now watch for output:</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &#39;Recorded resolution for &#39;readme.txt&#39;.&#39;</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># git saves conflict resolution for readme.txt file</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># now lets merge with second branch</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># the same conflict has here</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>git merge second
+</span></span><span style="display:flex"><span><span style="color:#75715e"># look at the output</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &#39;Resolved &#39;readme.txt&#39; using previous resolution.&#39;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>cat readme.txt
+</span></span><span style="display:flex"><span><span style="color:#75715e"># you can see the results of saved resolution without conflict markers</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># means : &#34;test\nline1&#34;</span>
 </span></span></code></pre></div><p>This is pretty usefull for example, for package versions (pom files, project.clj), because such file fragments are strictly localized.</p>
       </div>
       <p class="article-meta">
@@ -1498,14 +1498,14 @@ So you need to setup PATH for GUI apps correctly, and do not forget about PATH v
       <div class="article-entry text-muted" itemprop="description">
         <p>Sometimes you need to build .net solution/project on different platforms (for example while developing <a href="http://xamarin.com/" title="xamarin">xamarin</a> based application). In that case pre/post build events may contain platform specific instructions.</p>
 <p>To handle this situation you can use &lsquo;Condition&rsquo; attribute and &lsquo;OS&rsquo; variable, for example, like this:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Windows_NT&#39; &#34;</span><span style="color:#f92672">&gt;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">&lt;!--  windows specifics --&gt;</span>
-</span></span><span style="display:flex;"><span>  copy $(TargetPath)  $(ProjectDir)../Assemblies /Y
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Unix&#39; &#34;</span><span style="color:#f92672">&gt;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">&lt;!--  *nix, mac specifics  --&gt;</span>
-</span></span><span style="display:flex;"><span>  cp -f $(TargetPath) $(ProjectDir)../Assemblies
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Windows_NT&#39; &#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#75715e">&lt;!--  windows specifics --&gt;</span>
+</span></span><span style="display:flex"><span>  copy $(TargetPath)  $(ProjectDir)../Assemblies /Y
+</span></span><span style="display:flex"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">&lt;PostBuildEvent</span> <span style="color:#a6e22e">Condition=</span><span style="color:#e6db74">&#34; &#39;$(OS)&#39; == &#39;Unix&#39; &#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#75715e">&lt;!--  *nix, mac specifics  --&gt;</span>
+</span></span><span style="display:flex"><span>  cp -f $(TargetPath) $(ProjectDir)../Assemblies
+</span></span><span style="display:flex"><span><span style="color:#f92672">&lt;/PostBuildEvent&gt;</span>
 </span></span></code></pre></div><p>If OS macro is undefined, you can explicitly define it at project level (projectName.cproj) like this:</p>
       </div>
       <p class="article-meta">
@@ -1652,7 +1652,7 @@ Output samples are generated using clojure <a href="https://github.com/clojure/c
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

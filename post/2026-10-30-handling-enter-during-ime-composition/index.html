@@ -24,7 +24,7 @@
 During text composition, Enter may confirm a selected character or word. Submitting the form on that same keystroke can save incomplete text. Checking isComposing prevents the handler from submitting while composition is active. In React, this flag is accessed through nativeEvent:
 if (e.key === &#39;Enter&#39; &amp;&amp; !e.nativeEvent.isComposing) { save(); } Source
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Handling enter during ime composition - (map solve problems)</title>
     
     
@@ -1075,9 +1075,9 @@ if (e.key === &#39;Enter&#39; &amp;&amp; !e.nativeEvent.isComposing) { save(); }
     <div class="article-entry marked-body js-toc-content" itemprop="articleBody">
       <p>When implementing form submission on Enter, it is important to account for Input Method Editors (IMEs), which are commonly used to enter Chinese, Japanese, and Korean text.</p>
 <p>During text composition, Enter may confirm a selected character or word. Submitting the form on that same keystroke can save incomplete text. Checking isComposing prevents the handler from submitting while composition is active. In React, this flag is accessed through nativeEvent:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">key</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;Enter&#39;</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#f92672">!</span><span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">nativeEvent</span>.<span style="color:#a6e22e">isComposing</span>) {
-</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">save</span>();
-</span></span><span style="display:flex;"><span>}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-typescript" data-lang="typescript"><span style="display:flex"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">key</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;Enter&#39;</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#f92672">!</span><span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">nativeEvent</span>.<span style="color:#a6e22e">isComposing</span>) {
+</span></span><span style="display:flex"><span>  <span style="color:#a6e22e">save</span>();
+</span></span><span style="display:flex"><span>}
 </span></span></code></pre></div><p><a href="https://t.me/mypillowbook/609">Source</a></p>
 
     </div>
@@ -1188,7 +1188,7 @@ if (e.key === &#39;Enter&#39; &amp;&amp; !e.nativeEvent.isComposing) { save(); }
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

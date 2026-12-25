@@ -25,7 +25,7 @@ You are given a head of a linked list. Its known list contains cycle. The goal i
 Here is straghtforward solution in haskell
 {- data Node a instance Eq a =&gt; Eq (Node a) next :: Node a -&gt; Node a -} data Phase = TryFindLoop | FindLength deriving (Eq) loopSize :: Eq a =&gt; Node a -&gt; Int loopSize a = slowAndFast a a 0 TryFindLoop where slowAndFast :: (Eq node) =&gt; Node node -&gt; Node node -&gt; Int -&gt; Phase -&gt; Int slowAndFast slow fast len phase = let nextSlow = next slow nextPreFast = next fast nextFast = next nextPreFast in if (slow == nextPreFast || slow == nextFast) then if (phase == FindLength) then if (nextPreFast == nextFast) then 1 else 2*(len&#43;1) - len - (if slow == nextFast then 0 else 1) else slowAndFast nextSlow nextSlow 0 FindLength else slowAndFast nextSlow nextFast (len &#43; 1) phase Complexity: time o(n), memory o(1)
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Find the length of the loop - (map solve problems)</title>
     
     
@@ -1081,31 +1081,31 @@ Here is straghtforward solution in haskell
       <p><em>One of the popular interivew tasks&hellip;</em></p>
 <p>You are given a head of a <a href="http://en.wikipedia.org/wiki/Linked_list">linked list</a>. Its known list contains cycle. The goal is to determine the length of the loop.</p>
 <p>Here is straghtforward solution in haskell</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#75715e">{-
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">data Node a
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">instance Eq a =&gt; Eq (Node a)
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">next :: Node a -&gt; Node a
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-}</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">data</span> <span style="color:#66d9ef">Phase</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">TryFindLoop</span> <span style="color:#f92672">|</span> <span style="color:#66d9ef">FindLength</span> <span style="color:#66d9ef">deriving</span> (<span style="color:#66d9ef">Eq</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">loopSize</span> <span style="color:#f92672">::</span> <span style="color:#66d9ef">Eq</span> a <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">Node</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">loopSize</span> a <span style="color:#f92672">=</span> slowAndFast a a <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">TryFindLoop</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">where</span> slowAndFast <span style="color:#f92672">::</span> (<span style="color:#66d9ef">Eq</span> node) <span style="color:#f92672">=&gt;</span>
-</span></span><span style="display:flex;"><span>                       <span style="color:#66d9ef">Node</span> node <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Node</span> node <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Phase</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span>
-</span></span><span style="display:flex;"><span>        slowAndFast slow fast len phase <span style="color:#f92672">=</span>
-</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">let</span> nextSlow <span style="color:#f92672">=</span> next slow
-</span></span><span style="display:flex;"><span>              nextPreFast <span style="color:#f92672">=</span> next fast
-</span></span><span style="display:flex;"><span>              nextFast <span style="color:#f92672">=</span> next nextPreFast <span style="color:#66d9ef">in</span>
-</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">if</span> (slow <span style="color:#f92672">==</span> nextPreFast <span style="color:#f92672">||</span> slow <span style="color:#f92672">==</span> nextFast) <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (phase <span style="color:#f92672">==</span> <span style="color:#66d9ef">FindLength</span>) <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">if</span> (nextPreFast <span style="color:#f92672">==</span> nextFast) <span style="color:#66d9ef">then</span> <span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>                <span style="color:#ae81ff">2</span><span style="color:#f92672">*</span>(len<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>) <span style="color:#f92672">-</span> len <span style="color:#f92672">-</span> (<span style="color:#66d9ef">if</span> slow <span style="color:#f92672">==</span> nextFast <span style="color:#66d9ef">then</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">else</span> <span style="color:#ae81ff">1</span>)
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span> slowAndFast nextSlow nextSlow <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">FindLength</span>
-</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>            slowAndFast nextSlow nextFast (len <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>) phase
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-haskell" data-lang="haskell"><span style="display:flex"><span><span style="color:#75715e">{-
+</span></span></span><span style="display:flex"><span><span style="color:#75715e">data Node a
+</span></span></span><span style="display:flex"><span><span style="color:#75715e">instance Eq a =&gt; Eq (Node a)
+</span></span></span><span style="display:flex"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex"><span><span style="color:#75715e">next :: Node a -&gt; Node a
+</span></span></span><span style="display:flex"><span><span style="color:#75715e">-}</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">data</span> <span style="color:#66d9ef">Phase</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">TryFindLoop</span> <span style="color:#f92672">|</span> <span style="color:#66d9ef">FindLength</span> <span style="color:#66d9ef">deriving</span> (<span style="color:#66d9ef">Eq</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">loopSize</span> <span style="color:#f92672">::</span> <span style="color:#66d9ef">Eq</span> a <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">Node</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">loopSize</span> a <span style="color:#f92672">=</span> slowAndFast a a <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">TryFindLoop</span>
+</span></span><span style="display:flex"><span>  <span style="color:#66d9ef">where</span> slowAndFast <span style="color:#f92672">::</span> (<span style="color:#66d9ef">Eq</span> node) <span style="color:#f92672">=&gt;</span>
+</span></span><span style="display:flex"><span>                       <span style="color:#66d9ef">Node</span> node <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Node</span> node <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Phase</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex"><span>        slowAndFast slow fast len phase <span style="color:#f92672">=</span>
+</span></span><span style="display:flex"><span>          <span style="color:#66d9ef">let</span> nextSlow <span style="color:#f92672">=</span> next slow
+</span></span><span style="display:flex"><span>              nextPreFast <span style="color:#f92672">=</span> next fast
+</span></span><span style="display:flex"><span>              nextFast <span style="color:#f92672">=</span> next nextPreFast <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex"><span>          <span style="color:#66d9ef">if</span> (slow <span style="color:#f92672">==</span> nextPreFast <span style="color:#f92672">||</span> slow <span style="color:#f92672">==</span> nextFast) <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">if</span> (phase <span style="color:#f92672">==</span> <span style="color:#66d9ef">FindLength</span>) <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex"><span>              <span style="color:#66d9ef">if</span> (nextPreFast <span style="color:#f92672">==</span> nextFast) <span style="color:#66d9ef">then</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex"><span>              <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>                <span style="color:#ae81ff">2</span><span style="color:#f92672">*</span>(len<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>) <span style="color:#f92672">-</span> len <span style="color:#f92672">-</span> (<span style="color:#66d9ef">if</span> slow <span style="color:#f92672">==</span> nextFast <span style="color:#66d9ef">then</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">else</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">else</span> slowAndFast nextSlow nextSlow <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">FindLength</span>
+</span></span><span style="display:flex"><span>          <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex"><span>            slowAndFast nextSlow nextFast (len <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>) phase
 </span></span></code></pre></div><p>Complexity: time o(n), memory o(1)</p>
 <p>The idea: consider two pointers &lsquo;fast&rsquo; and &lsquo;slow&rsquo;. At each iteration &lsquo;slow&rsquo; pointer makes one step, &lsquo;fast&rsquo; - two steps. Somewhere &lsquo;fast&rsquo; pointer touches &lsquo;slow&rsquo; and you can find length of the loop.</p>
 
@@ -1217,7 +1217,7 @@ Here is straghtforward solution in haskell
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

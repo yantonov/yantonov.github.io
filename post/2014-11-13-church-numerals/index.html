@@ -24,7 +24,7 @@
 Summary:
 type Church a = (a -&gt; a) -&gt; a -&gt; a zero, cone, ctwo :: Church a zero s z = z one s z = s z two s = s . s three s = s . s . s nth n s z = iterate s z !! n add,mul,pow :: Church a -&gt; Church a -&gt; Church a add x y = \s z -&gt; x s (y s z) -- a little bit easy to understand mul1 x y = \s z -&gt; x (y s) z -- the same as mul x y = x . y pow x y = \s z -&gt; y (x s) (x s z) -- pretty print c2i x = x (&#43;1) 0 -- Church to int c2s x = x (&#39;*&#39;:) &#34;&#34; -- Church to String Links:
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Church numerals - (map solve problems)</title>
     
     
@@ -1074,29 +1074,29 @@ type Church a = (a -&gt; a) -&gt; a -&gt; a zero, cone, ctwo :: Church a zero s 
     <div class="article-entry marked-body js-toc-content" itemprop="articleBody">
       <p><a href="http://en.wikipedia.org/wiki/Church_encoding">Church numerals</a> is a great example of introducing abstraction in terms of composition of functions. This concept demonstrates that &ldquo;data&rdquo; (naturals numbers in particular) and operations on data can be defined in the same way - using higher-order functions.</p>
 <p>Summary:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">=</span> (a <span style="color:#f92672">-&gt;</span> a) <span style="color:#f92672">-&gt;</span> a <span style="color:#f92672">-&gt;</span> a
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">zero</span>, cone, ctwo <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">zero</span> s z <span style="color:#f92672">=</span> z
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">one</span> s z <span style="color:#f92672">=</span> s z
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">two</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">three</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s <span style="color:#f92672">.</span> s
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">nth</span> n s z <span style="color:#f92672">=</span> iterate s z <span style="color:#f92672">!!</span> n
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">add</span>,mul,pow  <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">add</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x s (y s z)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">-- a little bit easy to understand</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">mul1</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x (y s) z
-</span></span><span style="display:flex;"><span><span style="color:#75715e">-- the same as</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">mul</span> x y <span style="color:#f92672">=</span> x <span style="color:#f92672">.</span> y
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pow</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> y (x s) (x s z)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">-- pretty print</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">c2i</span> x <span style="color:#f92672">=</span> x (<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>) <span style="color:#ae81ff">0</span> <span style="color:#75715e">-- Church to int</span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">c2s</span> x <span style="color:#f92672">=</span> x (<span style="color:#e6db74">&#39;*&#39;</span><span style="color:#66d9ef">:</span>) <span style="color:#e6db74">&#34;&#34;</span> <span style="color:#75715e">-- Church to String</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-haskell" data-lang="haskell"><span style="display:flex"><span><span style="color:#66d9ef">type</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">=</span> (a <span style="color:#f92672">-&gt;</span> a) <span style="color:#f92672">-&gt;</span> a <span style="color:#f92672">-&gt;</span> a
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">zero</span>, cone, ctwo <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">zero</span> s z <span style="color:#f92672">=</span> z
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">one</span> s z <span style="color:#f92672">=</span> s z
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">two</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">three</span> s <span style="color:#f92672">=</span> s <span style="color:#f92672">.</span> s <span style="color:#f92672">.</span> s
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">nth</span> n s z <span style="color:#f92672">=</span> iterate s z <span style="color:#f92672">!!</span> n
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">add</span>,mul,pow  <span style="color:#f92672">::</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Church</span> a
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">add</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x s (y s z)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">-- a little bit easy to understand</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">mul1</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> x (y s) z
+</span></span><span style="display:flex"><span><span style="color:#75715e">-- the same as</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">mul</span> x y <span style="color:#f92672">=</span> x <span style="color:#f92672">.</span> y
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">pow</span> x y <span style="color:#f92672">=</span> <span style="color:#a6e22e">\</span>s z <span style="color:#f92672">-&gt;</span> y (x s) (x s z)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">-- pretty print</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">c2i</span> x <span style="color:#f92672">=</span> x (<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>) <span style="color:#ae81ff">0</span> <span style="color:#75715e">-- Church to int</span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">c2s</span> x <span style="color:#f92672">=</span> x (<span style="color:#e6db74">&#39;*&#39;</span><span style="color:#66d9ef">:</span>) <span style="color:#e6db74">&#34;&#34;</span> <span style="color:#75715e">-- Church to String</span>
 </span></span></code></pre></div><p>Links:</p>
 <ol>
 <li><a href="https://karczmarczuk.users.greyc.fr/Essays/church.html">Church numerals: a tutorial</a></li>
@@ -1212,7 +1212,7 @@ type Church a = (a -&gt; a) -&gt; a -&gt; a zero, cone, ctwo :: Church a zero s 
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

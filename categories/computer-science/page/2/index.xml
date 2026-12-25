@@ -2,9 +2,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Computer Science on (map solve problems)</title>
+    <title>Computer-Science on (map solve problems)</title>
     <link>https://yantonov.com/categories/computer-science/</link>
-    <description>Recent content in Computer Science on (map solve problems)</description>
+    <description>Recent content in Computer-Science on (map solve problems)</description>
 
     <generator>Hugo -- gohugo.io</generator>
 
@@ -262,7 +262,7 @@ Unfortunately it is impossible to do it using official api.&lt;/p&gt;
       <link>https://yantonov.com/post/2020-08-31-webrtc-for-the-curious/</link>
       <guid>https://yantonov.com/post/2020-08-31-webrtc-for-the-curious/</guid>
       <pubDate>Mon, 31 Aug 2020 13:37:26 +0500</pubDate>
-      <description>&lt;p&gt;Free &lt;a href=&#34;Http://webrtcforthecurious.com&#34;&gt;book&lt;/a&gt; about webRTC.&lt;/p&gt;
+      <description>&lt;p&gt;Free &lt;a href=&#34;http://webrtcforthecurious.com&#34;&gt;book&lt;/a&gt; about webRTC.&lt;/p&gt;
 &lt;p&gt;Github &lt;a href=&#34;https://github.com/webrtc-for-the-curious/webrtc-for-the-curious&#34;&gt;repository&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     

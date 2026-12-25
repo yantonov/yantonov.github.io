@@ -20,7 +20,7 @@
     
     
     
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>(map solve problems)</title>
     
     <link rel="alternate" type="application/rss+xml" href="https://yantonov.com/index.xml" title="(map solve problems)" />
@@ -1088,9 +1088,9 @@
       <div class="article-entry text-muted" itemprop="description">
         <p>When implementing form submission on Enter, it is important to account for Input Method Editors (IMEs), which are commonly used to enter Chinese, Japanese, and Korean text.</p>
 <p>During text composition, Enter may confirm a selected character or word. Submitting the form on that same keystroke can save incomplete text. Checking isComposing prevents the handler from submitting while composition is active. In React, this flag is accessed through nativeEvent:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">key</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;Enter&#39;</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#f92672">!</span><span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">nativeEvent</span>.<span style="color:#a6e22e">isComposing</span>) {
-</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">save</span>();
-</span></span><span style="display:flex;"><span>}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-typescript" data-lang="typescript"><span style="display:flex"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">key</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;Enter&#39;</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#f92672">!</span><span style="color:#a6e22e">e</span>.<span style="color:#a6e22e">nativeEvent</span>.<span style="color:#a6e22e">isComposing</span>) {
+</span></span><span style="display:flex"><span>  <span style="color:#a6e22e">save</span>();
+</span></span><span style="display:flex"><span>}
 </span></span></code></pre></div><p><a href="https://t.me/mypillowbook/609">Source</a></p>
       </div>
       <p class="article-meta">
@@ -1133,7 +1133,7 @@
       </div>
       <div class="article-entry text-muted" itemprop="description">
         <p>To list all definitions of a Git alias and identify their source config files:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git config --show-origin --get-all alias.co
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>git config --show-origin --get-all alias.co
 </span></span></code></pre></div><ul>
 <li><code>--show-origin</code>: Shows the config file where each alias is defined.</li>
 <li><code>--get-all</code>: Displays all definitions, including duplicates.</li>
@@ -1309,21 +1309,23 @@
       <div class="article-entry text-muted" itemprop="description">
         <p>Sometimes you need to calculate the sum of digits of an integer.</p>
 <p>A straightforward approach is:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sumDigits</span>(<span style="color:#66d9ef">int</span> num) {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> result <span style="color:#f92672">=</span> 0;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (num <span style="color:#f92672">&gt;</span> 0) {
-</span></span><span style="display:flex;"><span>        result <span style="color:#f92672">+=</span> num <span style="color:#f92672">%</span> 10;
-</span></span><span style="display:flex;"><span>        num <span style="color:#f92672">/=</span> 10;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> result;
-</span></span><span style="display:flex;"><span>}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-java" data-lang="java"><span style="display:flex"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sumDigits</span>(<span style="color:#66d9ef">int</span> num) {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">int</span> result <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">while</span> (num <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex"><span>        result <span style="color:#f92672">+=</span> num <span style="color:#f92672">%</span> <span style="color:#ae81ff">10</span>;
+</span></span><span style="display:flex"><span>        num <span style="color:#f92672">/=</span> <span style="color:#ae81ff">10</span>;
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> result;
+</span></span><span style="display:flex"><span>}
 </span></span></code></pre></div><p>This implementation performs both a modulo (<code>%</code>) and an integer division (<code>/</code>) on every iteration.</p>
 <p><strong>Reformulating the Problem</strong></p>
 <p>For simplicity, assume:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>0 &lt;= num &lt;= 9999
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>0 &lt;= num &lt;= 9999
 </span></span></code></pre></div><p>Represent the number as:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num = a + 10b + 100c + 1000d
+</span></span></code></pre></div><p>where <code>a</code>, <code>b</code>, <code>c</code>, and <code>d</code> are decimal digits.</p>
       </div>
       <p class="article-meta">
 <span class="article-date">
@@ -1591,7 +1593,7 @@ repository it may not be an option to migrate to reftables.</p>
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

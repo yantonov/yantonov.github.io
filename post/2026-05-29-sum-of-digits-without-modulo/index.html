@@ -26,8 +26,9 @@ int sumDigits(int num) { int result = 0; while (num &gt; 0) { result &#43;= num 
 Reformulating the Problem
 For simplicity, assume:
 0 &lt;= num &lt;= 9999 Represent the number as:
+num = a &#43; 10b &#43; 100c &#43; 1000d where a, b, c, and d are decimal digits.
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Sum of digits without modulo - (map solve problems)</title>
     
     
@@ -1077,68 +1078,68 @@ For simplicity, assume:
     <div class="article-entry marked-body js-toc-content" itemprop="articleBody">
       <p>Sometimes you need to calculate the sum of digits of an integer.</p>
 <p>A straightforward approach is:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sumDigits</span>(<span style="color:#66d9ef">int</span> num) {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> result <span style="color:#f92672">=</span> 0;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (num <span style="color:#f92672">&gt;</span> 0) {
-</span></span><span style="display:flex;"><span>        result <span style="color:#f92672">+=</span> num <span style="color:#f92672">%</span> 10;
-</span></span><span style="display:flex;"><span>        num <span style="color:#f92672">/=</span> 10;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> result;
-</span></span><span style="display:flex;"><span>}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-java" data-lang="java"><span style="display:flex"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sumDigits</span>(<span style="color:#66d9ef">int</span> num) {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">int</span> result <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">while</span> (num <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex"><span>        result <span style="color:#f92672">+=</span> num <span style="color:#f92672">%</span> <span style="color:#ae81ff">10</span>;
+</span></span><span style="display:flex"><span>        num <span style="color:#f92672">/=</span> <span style="color:#ae81ff">10</span>;
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> result;
+</span></span><span style="display:flex"><span>}
 </span></span></code></pre></div><p>This implementation performs both a modulo (<code>%</code>) and an integer division (<code>/</code>) on every iteration.</p>
 <p><strong>Reformulating the Problem</strong></p>
 <p>For simplicity, assume:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>0 &lt;= num &lt;= 9999
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>0 &lt;= num &lt;= 9999
 </span></span></code></pre></div><p>Represent the number as:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>num = a + 10b + 100c + 1000d
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num = a + 10b + 100c + 1000d
 </span></span></code></pre></div><p>where <code>a</code>, <code>b</code>, <code>c</code>, and <code>d</code> are decimal digits.</p>
 <p>The desired result is:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>sum = a + b + c + d
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>sum = a + b + c + d
 </span></span></code></pre></div><p>Notice that:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>num
-</span></span><span style="display:flex;"><span>    = a + 10b + 100c + 1000d
-</span></span><span style="display:flex;"><span>    = (a + b + c + d)
-</span></span><span style="display:flex;"><span>      + (9b + 99c + 999d)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num
+</span></span><span style="display:flex"><span>    = a + 10b + 100c + 1000d
+</span></span><span style="display:flex"><span>    = (a + b + c + d)
+</span></span><span style="display:flex"><span>      + (9b + 99c + 999d)
 </span></span></code></pre></div><p>Therefore:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>num - sum
-</span></span><span style="display:flex;"><span>    = 9b + 99c + 999d
-</span></span><span style="display:flex;"><span>    = 9(b + 11c + 111d)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num - sum
+</span></span><span style="display:flex"><span>    = 9b + 99c + 999d
+</span></span><span style="display:flex"><span>    = 9(b + 11c + 111d)
 </span></span></code></pre></div><p>Expanding further:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>num - sum
-</span></span><span style="display:flex;"><span>    = 9(b + c + 10c + d + 10d + 100d)
-</span></span><span style="display:flex;"><span>    = 9((100d + 10c + b) + (10d + c) + d)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num - sum
+</span></span><span style="display:flex"><span>    = 9(b + c + 10c + d + 10d + 100d)
+</span></span><span style="display:flex"><span>    = 9((100d + 10c + b) + (10d + c) + d)
 </span></span></code></pre></div><p>Now observe that integer division naturally produces these terms:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>num / 10   = b + 10c + 100d
-</span></span><span style="display:flex;"><span>num / 100  = c + 10d
-</span></span><span style="display:flex;"><span>num / 1000 = d
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num / 10   = b + 10c + 100d
+</span></span><span style="display:flex"><span>num / 100  = c + 10d
+</span></span><span style="display:flex"><span>num / 1000 = d
 </span></span></code></pre></div><p>Adding them together gives:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>num / 10 + num / 100 + num / 1000
-</span></span><span style="display:flex;"><span>    = (100d + 10c + b)
-</span></span><span style="display:flex;"><span>      + (10d + c)
-</span></span><span style="display:flex;"><span>      + d
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num / 10 + num / 100 + num / 1000
+</span></span><span style="display:flex"><span>    = (100d + 10c + b)
+</span></span><span style="display:flex"><span>      + (10d + c)
+</span></span><span style="display:flex"><span>      + d
 </span></span></code></pre></div><p>Hence:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>num - sum
-</span></span><span style="display:flex;"><span>    = 9 * (num / 10 + num / 100 + num / 1000)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>num - sum
+</span></span><span style="display:flex"><span>    = 9 * (num / 10 + num / 100 + num / 1000)
 </span></span></code></pre></div><p>and finally:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>sum
-</span></span><span style="display:flex;"><span>    = num - 9 * (num / 10 + num / 100 + num / 1000)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>sum
+</span></span><span style="display:flex"><span>    = num - 9 * (num / 10 + num / 100 + num / 1000)
 </span></span></code></pre></div><p>which translates directly into code:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sumDigits</span>(<span style="color:#66d9ef">int</span> num) {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> num
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">-</span> 9 <span style="color:#f92672">*</span> (num <span style="color:#f92672">/</span> 10
-</span></span><span style="display:flex;"><span>              <span style="color:#f92672">+</span> num <span style="color:#f92672">/</span> 100
-</span></span><span style="display:flex;"><span>              <span style="color:#f92672">+</span> num <span style="color:#f92672">/</span> 1000);
-</span></span><span style="display:flex;"><span>}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-java" data-lang="java"><span style="display:flex"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sumDigits</span>(<span style="color:#66d9ef">int</span> num) {
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> num
+</span></span><span style="display:flex"><span>         <span style="color:#f92672">-</span> <span style="color:#ae81ff">9</span> <span style="color:#f92672">*</span> (num <span style="color:#f92672">/</span> <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex"><span>              <span style="color:#f92672">+</span> num <span style="color:#f92672">/</span> <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex"><span>              <span style="color:#f92672">+</span> num <span style="color:#f92672">/</span> <span style="color:#ae81ff">1000</span>);
+</span></span><span style="display:flex"><span>}
 </span></span></code></pre></div><p><strong>Finally</strong></p>
 <p>Compared to the conventional loop, this approach:</p>
 <ul>
 <li>Eliminates modulo operations entirely.</li>
 </ul>
 <p>The same idea generalizes to larger fixed-width numbers:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>sumDigits(num) =
-</span></span><span style="display:flex;"><span>    num - 9 * Σ(num / 10^k),  k = 1 .. n - 1
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>sumDigits(num) =
+</span></span><span style="display:flex"><span>    num - 9 * Σ(num / 10^k),  k = 1 .. n - 1
 </span></span></code></pre></div><p>Whether this is actually faster depends on the target CPU, compiler, and the number of digits involved, but it is an interesting algebraic transformation of the classic digit-sum algorithm.</p>
 
     </div>
@@ -1249,7 +1250,7 @@ For simplicity, assume:
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {

@@ -24,7 +24,7 @@
 Let see how its works:
 # create test repo git init rerere # move to it cd rerere # enable rerere - reuse recorded resolution (its disabled by default) git config rerere.enabled true # add some file echo &#34;test&#34; &gt; readme.txt git add . git commit -m &#34;initial&#34; # add some changes echo &#34;line1&#34; &gt;&gt; readme.txt git add . git commit -m &#34;1&#34; # save first revision hash (used only to avoid hardcoded hash sums) initialRevision=`git log HEAD^1 --pretty=format:&#34;%H&#34;` # create second branch based on initial revision # (simulate one long lived branch) git checkout -b first $initialRevision echo &#34;line2&#34; &gt;&gt; readme.txt git add . git commit -m &#34;2&#34; # create third branch based again on initial revision # (simulate one more long lived branch) git checkout -b second $initialRevision echo &#34;line2&#34; &gt;&gt; readme.txt git add . git commit -m &#34;2 again&#34; # move to master git checkout master # merge with first long lived branch git merge first # resolve conflict and preserve line1 echo -e &#34;test\nline1&#34; &gt; readme.txt git add . git commit -m &#34;first merge&#34; # now watch for output: # &#39;Recorded resolution for &#39;readme.txt&#39;.&#39; # git saves conflict resolution for readme.txt file # now lets merge with second branch # the same conflict has here git merge second # look at the output # &#39;Resolved &#39;readme.txt&#39; using previous resolution.&#39; cat readme.txt # you can see the results of saved resolution without conflict markers # means : &#34;test\nline1&#34; This is pretty usefull for example, for package versions (pom files, project.clj), because such file fragments are strictly localized.
 " />
-    <meta name="generator" content="Hugo 0.168.0 with theme pure" />
+    <meta name="generator" content="Hugo 0.173.1 with theme pure" />
     <title>Git rerere - (map solve problems)</title>
     
     
@@ -1075,150 +1075,150 @@ Let see how its works:
     <div class="article-entry marked-body js-toc-content" itemprop="articleBody">
       <p>There is some usefull <a href="https://git-scm.com">git</a> command rerere (reuse recorded resolution). Sometimes especially for long lived branch you need to resolve same conflicts again and again. This command let you save the results of conflict resolution and apply it again when needed.</p>
 <p>Let see how its works:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># create test repo</span>
-</span></span><span style="display:flex;"><span>git init rerere
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># move to it</span>
-</span></span><span style="display:flex;"><span>cd rerere
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># enable rerere - reuse recorded resolution (its disabled by default)</span>
-</span></span><span style="display:flex;"><span>git config rerere.enabled true
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># add some file</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;test&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;initial&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># add some changes</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;line1&#34;</span> &gt;&gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;1&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># save first revision hash (used only to avoid hardcoded hash sums)</span>
-</span></span><span style="display:flex;"><span>initialRevision<span style="color:#f92672">=</span><span style="color:#e6db74">`</span>git log HEAD^1 --pretty<span style="color:#f92672">=</span>format:<span style="color:#e6db74">&#34;%H&#34;</span><span style="color:#e6db74">`</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># create second branch based on initial revision</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># (simulate one long lived branch)</span>
-</span></span><span style="display:flex;"><span>git checkout -b first $initialRevision
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;2&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># create third branch based again on initial revision</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># (simulate one more long lived branch)</span>
-</span></span><span style="display:flex;"><span>git checkout -b second $initialRevision
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;2 again&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># move to master</span>
-</span></span><span style="display:flex;"><span>git checkout master
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># merge with first long lived branch</span>
-</span></span><span style="display:flex;"><span>git merge first
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># resolve conflict and preserve line1</span>
-</span></span><span style="display:flex;"><span>echo -e <span style="color:#e6db74">&#34;test\nline1&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;first merge&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># now watch for output:</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &#39;Recorded resolution for &#39;readme.txt&#39;.&#39;</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># git saves conflict resolution for readme.txt file</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># now lets merge with second branch</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># the same conflict has here</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>git merge second
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># look at the output</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &#39;Resolved &#39;readme.txt&#39; using previous resolution.&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>cat readme.txt
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># you can see the results of saved resolution without conflict markers</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># means : &#34;test\nline1&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># create test repo</span>
+</span></span><span style="display:flex"><span>git init rerere
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># move to it</span>
+</span></span><span style="display:flex"><span>cd rerere
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># enable rerere - reuse recorded resolution (its disabled by default)</span>
+</span></span><span style="display:flex"><span>git config rerere.enabled true
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># add some file</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;test&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;initial&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># add some changes</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;line1&#34;</span> &gt;&gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;1&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># save first revision hash (used only to avoid hardcoded hash sums)</span>
+</span></span><span style="display:flex"><span>initialRevision<span style="color:#f92672">=</span><span style="color:#e6db74">`</span>git log HEAD^1 --pretty<span style="color:#f92672">=</span>format:<span style="color:#e6db74">&#34;%H&#34;</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># create second branch based on initial revision</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># (simulate one long lived branch)</span>
+</span></span><span style="display:flex"><span>git checkout -b first $initialRevision
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;2&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># create third branch based again on initial revision</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># (simulate one more long lived branch)</span>
+</span></span><span style="display:flex"><span>git checkout -b second $initialRevision
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;line2&#34;</span> &gt;&gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;2 again&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># move to master</span>
+</span></span><span style="display:flex"><span>git checkout master
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># merge with first long lived branch</span>
+</span></span><span style="display:flex"><span>git merge first
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># resolve conflict and preserve line1</span>
+</span></span><span style="display:flex"><span>echo -e <span style="color:#e6db74">&#34;test\nline1&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;first merge&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># now watch for output:</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &#39;Recorded resolution for &#39;readme.txt&#39;.&#39;</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># git saves conflict resolution for readme.txt file</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># now lets merge with second branch</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># the same conflict has here</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>git merge second
+</span></span><span style="display:flex"><span><span style="color:#75715e"># look at the output</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &#39;Resolved &#39;readme.txt&#39; using previous resolution.&#39;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>cat readme.txt
+</span></span><span style="display:flex"><span><span style="color:#75715e"># you can see the results of saved resolution without conflict markers</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># means : &#34;test\nline1&#34;</span>
 </span></span></code></pre></div><p>This is pretty usefull for example, for package versions (pom files, project.clj), because such file fragments are strictly localized.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span>...
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;version&gt;</span>1.2.3<span style="color:#f92672">&lt;/version&gt;</span>
-</span></span><span style="display:flex;"><span>...
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span>...
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">&lt;version&gt;</span>1.2.3<span style="color:#f92672">&lt;/version&gt;</span>
+</span></span><span style="display:flex"><span>...
 </span></span></code></pre></div><p>Be caferul, this works for precisely same (charater by charater) conflicts and same files.
 And one more, resolved conflicts older than 60 days will be pruned automatically, so you do not have to worry about repository size.</p>
 <p><strong>Upd 1</strong> Multiple changes to same file</p>
 <p>Suppose you have resolved several conflicts at the same file.
 What will rerere do ? Lets see &hellip;</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># create test repo</span>
-</span></span><span style="display:flex;"><span>git init rerere
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># move to it</span>
-</span></span><span style="display:flex;"><span>cd rerere
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># enable rerere - reuse recorded resolution (its disabled by default)</span>
-</span></span><span style="display:flex;"><span>git config rerere.enabled true
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># add some file</span>
-</span></span><span style="display:flex;"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond\third\fourth&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;initial&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># add some changes</span>
-</span></span><span style="display:flex;"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 111\nthird\nfourth 111&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;111&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># save first revision hash (used only to avoid hardcoded hash sums)</span>
-</span></span><span style="display:flex;"><span>initialRevision<span style="color:#f92672">=</span><span style="color:#e6db74">`</span>git log HEAD^1 --pretty<span style="color:#f92672">=</span>format:<span style="color:#e6db74">&#34;%H&#34;</span><span style="color:#e6db74">`</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># create second branch based on initial revision</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># (simulate one long lived branch)</span>
-</span></span><span style="display:flex;"><span>git checkout -b first $initialRevision
-</span></span><span style="display:flex;"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 222\nthird\nfourth 111&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;222&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># create third branch based again on initial revision</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># (simulate one more long lived branch)</span>
-</span></span><span style="display:flex;"><span>git checkout -b second $initialRevision
-</span></span><span style="display:flex;"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 222\nthird\nfourth 333&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;222 and 333&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># move to master</span>
-</span></span><span style="display:flex;"><span>git checkout master
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># merge with first long lived branch</span>
-</span></span><span style="display:flex;"><span>git merge first
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># resolve conflict and preserve 111</span>
-</span></span><span style="display:flex;"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 111\nthird\nfourth 111&#34;</span> &gt; readme.txt
-</span></span><span style="display:flex;"><span>git add .
-</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;first merge&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># now watch for output:</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &#39;Recorded resolution for &#39;readme.txt&#39;.&#39;</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># git saves conflict resolution for readme.txt file</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># now lets merge with second branch</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># the same conflict has here</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>git merge second
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># look at the output</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Automatic merge failed; fix conflicts and then commit the result.</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>cat readme.txt
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># you can see the conflict markers (rerere will apply stored resolution only in case of same conflict for whole file)</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># there are no partial changes !</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># contents of the file:</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &#39;Resolved &#39;readme.txt&#39; using previous resolution.&#39;</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># first</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># second 111</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># third</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># fourth 111</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># =======</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># second 222</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># third</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># fourth 333</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># &gt;&gt;&gt;&gt;&gt;&gt;&gt; second</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># create test repo</span>
+</span></span><span style="display:flex"><span>git init rerere
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># move to it</span>
+</span></span><span style="display:flex"><span>cd rerere
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># enable rerere - reuse recorded resolution (its disabled by default)</span>
+</span></span><span style="display:flex"><span>git config rerere.enabled true
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># add some file</span>
+</span></span><span style="display:flex"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond\third\fourth&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;initial&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># add some changes</span>
+</span></span><span style="display:flex"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 111\nthird\nfourth 111&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;111&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># save first revision hash (used only to avoid hardcoded hash sums)</span>
+</span></span><span style="display:flex"><span>initialRevision<span style="color:#f92672">=</span><span style="color:#e6db74">`</span>git log HEAD^1 --pretty<span style="color:#f92672">=</span>format:<span style="color:#e6db74">&#34;%H&#34;</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># create second branch based on initial revision</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># (simulate one long lived branch)</span>
+</span></span><span style="display:flex"><span>git checkout -b first $initialRevision
+</span></span><span style="display:flex"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 222\nthird\nfourth 111&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;222&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># create third branch based again on initial revision</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># (simulate one more long lived branch)</span>
+</span></span><span style="display:flex"><span>git checkout -b second $initialRevision
+</span></span><span style="display:flex"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 222\nthird\nfourth 333&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;222 and 333&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># move to master</span>
+</span></span><span style="display:flex"><span>git checkout master
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># merge with first long lived branch</span>
+</span></span><span style="display:flex"><span>git merge first
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># resolve conflict and preserve 111</span>
+</span></span><span style="display:flex"><span>echo -e <span style="color:#e6db74">&#34;first\nsecond 111\nthird\nfourth 111&#34;</span> &gt; readme.txt
+</span></span><span style="display:flex"><span>git add .
+</span></span><span style="display:flex"><span>git commit -m <span style="color:#e6db74">&#34;first merge&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># now watch for output:</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &#39;Recorded resolution for &#39;readme.txt&#39;.&#39;</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># git saves conflict resolution for readme.txt file</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># now lets merge with second branch</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># the same conflict has here</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>git merge second
+</span></span><span style="display:flex"><span><span style="color:#75715e"># look at the output</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Automatic merge failed; fix conflicts and then commit the result.</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>cat readme.txt
+</span></span><span style="display:flex"><span><span style="color:#75715e"># you can see the conflict markers (rerere will apply stored resolution only in case of same conflict for whole file)</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># there are no partial changes !</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># contents of the file:</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &#39;Resolved &#39;readme.txt&#39; using previous resolution.&#39;</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># first</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># second 111</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># third</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># fourth 111</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># =======</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># second 222</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># third</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># fourth 333</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># &gt;&gt;&gt;&gt;&gt;&gt;&gt; second</span>
 </span></span></code></pre></div><p>As you can see, there are no partial application.</p>
 <p>Simple rule: same conflict for whole file -&gt; apply stored resolution, any differences -&gt; resolve manually and save it as another resolution sample.</p>
 
@@ -1330,7 +1330,7 @@ What will rerere do ? Lets see &hellip;</p>
     hljs.initHighlightingOnLoad();
 </script>
 <script src="https://yantonov.com/js/application.min.e4989ab4dc212027af8773861b05b6bc333a1217f6b0a1b3377a3a3dbd454483.js"></script>
-<script src="https://yantonov.com/js/plugin.min.55cc3498567c2081a6895075033d3f95a086b09c2dbbf31cc4bc3bba415f0bd6.js"></script>
+<script src="https://yantonov.com/js/plugin.min.15974cdc7c0a3081f65e5a422ebcdea6195731c2c9ddc15c708d46a897f2cf4c.js"></script>
 
 <script>
     (function (window) {
